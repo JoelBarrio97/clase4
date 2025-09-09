@@ -1,0 +1,106 @@
+/*
+ * Archivo de estilos CSS para el formulario de contacto
+ * Este archivo define el estilo visual del formulario, incluyendo colores, fuentes y disposición.
+ * También incluye un modo de alto contraste para mejorar la accesibilidad.
+ */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+    margin: 0;
+    padding: 20px;
+}
+#contenedor {
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border: 1px solid #ccc;
+}
+h1 {
+  text-align: center;
+  color: #333;
+}
+.form-group {
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+input[type="nombre"],
+input[type="apellido"],
+input[type="email"],
+input[type="date"] {
+  width: 45%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+select {
+  width: 50%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+button {
+  background-color: #285ba7;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  justify-content: center;
+}
+
+button:hover {
+  background-color: #215a88;
+}
+
+.button-container {
+  text-align: center;
+  margin-top: 20px;
+}
+/* Estilo para el botón de alto contraste */
+#alto-contraste {
+    background-color: #ff9800;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+/*crea una versión con un estilo de alto contraste 
+(por ejemplo: fondo oscuro y texto claro, 
+tipografía legible, buen tamaño de letra).*/
+
+.alto-contraste {
+  background-color: #000;
+  color: #fff;
+}
+
+.alto-contraste #contenedor {
+  background-color: #000;
+  border: 2px solid #fff;
+  box-shadow: none;
+}
+.alto-contraste h1 {
+  color: #d1ce0a;
+}
+
+.alto-contraste label {
+  color: #fff;
+}
+
+.alto-contraste input[type="nombre"],
+.alto-contraste input[type="apellido"],
+.alto-contraste input[type="email"],
+.alto-contraste input[type="date"],
+.alto-contraste select {
+  background-color: #333;
+  color: #fff;
+  border: 1px solid #555;
+}

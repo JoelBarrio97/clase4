@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="contenedor">
+    <form id="datos-personales">
+        <h1>Formulario de Datos Personales</h1>
+
+        <label for="nombre">Nombre:</label>
+        <input type="nombre" id="nombre" name="nombre" required 
+        pattern="[A-Za-z\s]+" title="El nombre solo debe contener letras y espacios">
+
+        <label for="apellido">Apellido:</label>
+        <input type="apellido" id="apellido" name="apellido" required 
+        pattern="[A-Za-z\s]+" title="El apellido solo debe contener letras y espacios">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required 
+        pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" title="Ingrese un email válido">
+
+        <label for="fecha-nacimiento">Fecha de Nacimiento:</label>
+        <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" required 
+        max="2024-12-31" min="1900-01-01" title="Ingrese una fecha válida">
+
+        <label for="pais">Pais de Residencia:</label>
+        <select id="pais" name="pais">
+            <option value="argentina">Argentina</option>
+            <option value="chile">Chile</option>
+            <option value="uruguay">Uruguay</option>
+            <option value="paraguay">Paraguay</option>
+            <option value="bolivia">Bolivia</option>
+            <option value="peru">Perú</option>
+            <option value="colombia">Colombia</option>
+            <option value="venezuela">Venezuela</option>
+            <option value="ecuador">Ecuador</option>
+            <option value="otro">Otro</option>
+        </select>
+
+        <button type="submit">Enviar</button>
+        <button type="button" id="alto-contraste">Estilo de Alto Contraste</button>
+        <script>
+            document.getElementById('alto-contraste').addEventListener('click', function() {
+                document.body.classList.toggle('alto-contraste');
+            });
+            document.getElementById('datos-personales').addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    alert('Formulario enviado correctamente');
+                });
+                // corregir errores de validación
+                const inputs = document.querySelectorAll('#datos-personales input, #datos-personales select');
+                inputs.forEach(input => {
+                    input.addEventListener('invalid', function() {
+                        this.style.borderColor = 'red';
+                    });
+                    input.addEventListener('input', function() {
+                        this.style.borderColor = '#ccc';
+                    });
+                });
+        </script>
+        
+        </form>
+        </div>
+</body>
+</html>
